@@ -7,6 +7,7 @@ Examples:
   agentg2p --list                                 # language tags
   agentg2p --list eng                             # dictionaries for one language
   agentg2p --download de fr                       # fetch data ahead of time (else on first use)
+  agentg2p ui                                     # open the desktop window (--browser: in a browser)
 """
 
 import argparse
@@ -19,6 +20,10 @@ from .g2p import G2P
 
 
 def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ["ui"]:
+        from .ui import main as ui_main
+        return ui_main(argv[1:])
     p = argparse.ArgumentParser(prog="agentg2p", description="Grapheme-to-phoneme conversion.",
                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     p.add_argument("text", nargs="*", help="text to transcribe (default: read lines from stdin)")

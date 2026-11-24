@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "DATA_LICENSE.md"]
 requires-python = ">=3.9"
-dependencies = ["numpy>=1.21", "certifi"]
+dependencies = ["numpy>=1.21", "certifi", "pywebview>=5"]
 keywords = ["g2p", "grapheme-to-phoneme", "phonetics", "IPA", "pronunciation", "phonetisaurus", "byt5",
             "multilingual", "text-to-speech"]
 classifiers = [
@@ -45,7 +45,12 @@ agentg2p = "agentg2p.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-packages = ["agentg2p"]
+packages = ["agentg2p", "agentg2p.ui", "agentg2p.ui.static", "agentg2p.ui.static.fonts"]
+
+[tool.setuptools.package-data]
+# The desktop window: its page, script, stylesheet and fonts (with their OFL licences).
+"agentg2p.ui.static" = ["*.html", "*.css", "*.js"]
+"agentg2p.ui.static.fonts" = ["*.woff2", "*.txt"]
 
 [tool.setuptools.dynamic]
 # One place for the version: src/agentg2p/__init__.py (read without importing the package).

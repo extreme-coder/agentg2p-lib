@@ -6,6 +6,12 @@ the code downloads from the one named in `agentg2p.remote.DATA_RELEASE` (current
 
 ## 0.1.2 (unreleased)
 
+- New desktop window, `agentg2p ui`, for people who don't code:
+  - four views: Transcribe, Word list (TXT/CSV/TSV in, TSV out), Compare (one word in every dictionary of a language) and Dictionaries (browse and download);
+  - every word shows its source (dictionary, FST or ByT5), and the window flags letters a model drops and numbers that are not read out;
+  - `agentg2p ui --browser` opens it in a browser instead.
+
+  pywebview is a new dependency. On Linux, pywebview also needs GTK or Qt; without them, `agentg2p ui` opens the browser.
 - Packaging for PyPI:
   - SPDX licence metadata (`MIT`), with `LICENSE` and `DATA_LICENSE.md` shipped as licence files;
   - a single version source;

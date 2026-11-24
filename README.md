@@ -64,6 +64,22 @@ agentg2p --list                              # language tags
 agentg2p --list eng                          # dictionaries for one language, with test error rates
 ```
 
+## Desktop window
+
+```bash
+agentg2p ui                 # open the agentg2p window
+agentg2p ui --browser       # the same interface in your default browser
+```
+
+The window does everything above without code. It has four views:
+
+- **Transcribe:** type or paste text. Each word gets its phones and its source (dictionary, FST or ByT5). Words that lost letters the model doesn't know are flagged, and so are numbers, which are not read out.
+- **Word list:** open a TXT, CSV or TSV file and export the results as TSV.
+- **Compare:** one word in every dictionary of the language, with all variants.
+- **Dictionaries:** all 717 dictionaries, with their notation, size, model and test error rate; download any of them here.
+
+The window runs a small server on `127.0.0.1` that only it can use, and keeps its preferences in `~/.config/agentg2p/ui.json`. On Linux, pywebview also needs GTK or Qt; without them, `agentg2p ui` opens your browser.
+
 ## Data
 
 The dictionaries and models (1.6 GB in total) are on the
@@ -135,6 +151,8 @@ The bundled data comes from [MFA](https://mfa-models.readthedocs.io/),
 [WikiPron](https://github.com/CUNY-CL/wikipron) (Wiktionary) and
 [CharsiuG2P](https://github.com/lingjzhu/CharsiuG2P), and the models are trained on it.
 See [DATA_LICENSE.md](https://github.com/extreme-coder/agentg2p-lib/blob/main/DATA_LICENSE.md). The code is MIT-licensed ([LICENSE](https://github.com/extreme-coder/agentg2p-lib/blob/main/LICENSE)).
+
+The desktop window bundles two fonts, [Archivo](https://github.com/Omnibus-Type/Archivo) and [Charis SIL](https://software.sil.org/charis/), under the SIL Open Font License; the licence texts are in [`src/agentg2p/ui/static/fonts/`](https://github.com/extreme-coder/agentg2p-lib/tree/main/src/agentg2p/ui/static/fonts). Its English language names come from the [ISO 639-3 code tables](https://iso639-3.sil.org/code_tables/download_tables) published by SIL International.
 
 ## Development
 
