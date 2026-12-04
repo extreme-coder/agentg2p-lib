@@ -17,10 +17,29 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python }}
+      # No extras: the tests run without pywebview, as for a user without a desktop.
       - run: uv sync --locked
       - run: uv run --locked python --version
       - run: uv run --locked python -m unittest discover -s tests -v
       - run: uv run --locked agentg2p --help
+
+  # The ui extra (pywebview, with pyobjc on macOS) installs, and the tests pass with it.
+  ui:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --extra ui
+      - run: uv run --locked python -c "import webview; print(webview.__file__)"
+      - run: uv run --locked python -m unittest discover -s tests -v
+
+  # MANIFEST_SHA256 and DATA_RELEASE agree with the data release on GitHub.
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --locked python tools/check_data_release.py
 
   # The lowest versions that pyproject.toml permits, on the lowest Python.
   lowest:
@@ -31,7 +50,7 @@ jobs:
         with:
           python-version: "3.9"
       - run: uv venv
-      - run: uv pip install --resolution lowest-direct .
+      - run: uv pip install --resolution lowest-direct ".[ui]"
       - run: uv pip list
       - run: .venv/bin/python -c "import numpy, certifi, webview; print(numpy.__version__, certifi.where())"
       - run: .venv/bin/python -m unittest discover -s tests -v
